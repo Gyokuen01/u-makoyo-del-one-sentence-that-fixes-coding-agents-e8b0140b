@@ -17,14 +17,23 @@ ENTRY = (
     "not your reasoning, proves the fix works."
 )
 
+# The entry is a single fixed sentence: its exact wording is the
+# deliverable, so every refactor must leave ENTRY byte-identical
+# (167 characters / 169 bytes UTF-8) and the output deterministic.
 
-def main() -> None:
-    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+
+def write_entry(output_path: str) -> None:
+    """Write ENTRY to output_path, creating parent dirs as needed."""
     parent = os.path.dirname(output_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+
+
+def main() -> None:
+    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    write_entry(output_path)
 
 
 if __name__ == "__main__":
